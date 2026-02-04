@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rashi, Be My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: #ffffffcc;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      max-width: 360px;
+      animation: pop 0.8s ease;
+    }
+
+    h1 { color: #ff5c8a; }
+    p { font-size: 18px; color: #444; }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.15); }
+    #yes { background: #ff5c8a; color: white; }
+    #no { background: #ffd1dc; position: absolute; }
+
+    .hearts, .confetti {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: float 5s linear infinite;
+    }
+
+    .confetti { font-size: 18px; }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cinematic + romantic audio -->
+<audio id="dramatic">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_1c3b8c9f7b.mp3?filename=cinematic-impact-109676.mp3" type="audio/mpeg">
+</audio>
+<audio id="heartbeat" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c8f7b4c36.mp3?filename=heartbeat-110481.mp3" type="audio/mpeg">
+</audio>
+<audio id="romantic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f3bba4a8f.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card"></div>
+
+<script>
+  let step = 0;
+  const dramatic = document.getElementById('dramatic');
+  const heartbeat = document.getElementById('heartbeat');
+  const romantic = document.getElementById('romantic');
+
+  const screens = [
+    `<h1>HEY RASHI 💕</h1><p>Tap once & keep sound ON 🎧<br><br>This is about to get dramatic 😳</p><button id='yes' onclick='startShow()'>OKAY 😌</button>`,
+
+    `<h1>COUNTDOWN ⏳</h1><p>3… 💓<br>2… 😳<br>1… 💖</p><button id='yes' onclick='next()'>GO 🚀</button>`,
+
+    `<h1>WARNING ⚠️</h1><p>This may cause:<br>• Smiling 😄<br>• Blushing 😳<br>• Thinking about Shourya 💕</p><button id='yes' onclick='next()'>CONTINUE</button>`,
+
+    `<h1>SYSTEM ERROR 💻</h1><p>Escape attempt detected 😈<br><br>Access denied.</p><button id='yes' onclick='next()'>OKAY OKAY 😭</button>`,
+
+    `<h1>QUESTION TIME 💌</h1><p>Will you be my Valentine, Rashi? 🌹</p><button id='yes' onclick='next()'>YES 💖</button><button id='no' onmouseover='moveNo()'>No 🙃</button>`,
+
+    `<h1>ARE YOU SURE? 😳</h1><p>My heart is racing 💓</p><button id='yes' onclick='finalYes()'>ABSOLUTELY 💍</button>`
+  ];
+
+  function startShow() {
+    dramatic.play();
+    navigator.vibrate?.([200, 100, 200]);
+    setTimeout(() => {
+      dramatic.pause();
+      heartbeat.volume = 0.4;
+      heartbeat.play();
+      next();
+    }, 1800);
+  }
+
+  function next() {
+    step++;
+    document.getElementById('card').innerHTML = screens[step];
+  }
+
+  function finalYes() {
+    heartbeat.pause();
+    romantic.volume = 0;
+    romantic.play();
+    let fade = setInterval(() => {
+      if (romantic.volume < 1) romantic.volume += 0.05;
+      else clearInterval(fade);
+    }, 200);
+
+    document.getElementById('card').innerHTML = `<h1>RASHI SAID YESSS 😍💖</h1><p>Best. Moment. Ever. 🥹<br><br>Happy Valentine’s Day 💐<br><br><strong>— Yours, Shourya 💕</strong></p>`;
+    for (let i = 0; i < 70; i++) celebrate();
+  }
+
+  function moveNo() {
+    const no = document.getElementById('no');
+    no.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    no.style.top = Math.random() * (window.innerHeight - 60) + 'px';
+  }
+
+  function celebrate() {
+    const el = document.createElement('div');
+    el.className = Math.random() > 0.5 ? 'hearts' : 'confetti';
+    el.innerHTML = Math.random() > 0.5 ? '💖' : '🎉';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+  }
+
+  document.getElementById('card').innerHTML = screens[0];
+</script>
+
+</body>
+</html>
